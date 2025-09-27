@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/bg_main_gradient"
+    android:padding="20dp">
+
+    <!-- Header Section -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="24dp">
+
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_driver_list"
+            android:layout_marginEnd="12dp"
+            app:tint="#FFFFFF" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Daftar Driver"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tvDriverCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0 driver"
+            android:background="@drawable/bg_count_badge"
+            android:textColor="#00796B"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:gravity="center" />
+
+    </LinearLayout>
+
+    <!-- Action Buttons Section -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginBottom="20dp">
+
+        <!-- Tambah Driver Button -->
+        <Button
+            android:id="@+id/btnAddDriver"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Tambah Driver Baru"
+            android:textColor="#00796B"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_button_primary"
+            android:gravity="center"
+            style="?android:attr/borderlessButtonStyle"
+            android:drawableStart="@drawable/ic_add"
+            android:drawablePadding="8dp"
+            android:letterSpacing="0.02" />
+
+        <!-- Lihat Riwayat Button -->
+        <Button
+            android:id="@+id/btnAllTrips"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Lihat Semua Riwayat Perjalanan"
+            android:textColor="#00796B"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_button_secondary"
+            android:gravity="center"
+            style="?android:attr/borderlessButtonStyle"
+            android:drawableStart="@drawable/ic_history"
+            android:drawablePadding="8dp"
+            android:layout_marginTop="12dp"
+            android:letterSpacing="0.02" />
+
+    </LinearLayout>
+
+    <!-- Driver List Section -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Driver Tersedia"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvDrivers"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:padding="4dp" />
+
+    </LinearLayout>
+
+    <!-- Empty State -->
+    <LinearLayout
+        android:id="@+id/emptyState"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:src="@drawable/ic_empty_driver"
+            android:layout_marginBottom="16dp"
+            app:tint="#80FFFFFF" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Belum ada driver"
+            android:textColor="#80FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="280dp"
+            android:layout_height="wrap_content"
+            android:text="Tambahkan driver pertama untuk mulai mengelola pengemudi"
+            android:textColor="#80FFFFFF"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp" />
+
+    </LinearLayout>
+
+</LinearLayout>
